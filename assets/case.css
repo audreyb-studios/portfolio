@@ -39,8 +39,10 @@ header p{font-size:clamp(17px,1.85vw,28px);line-height:1.35;margin:0;color:var(-
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 
 /* Navbar on project pages: same colour as the page, white text */
-body > .site-nav{background:var(--bg);box-shadow:0 1px 0 rgba(255,255,255,.08)}
-body > .site-nav.scrolled{box-shadow:0 1px 0 rgba(255,255,255,.08),0 10px 24px -12px rgba(0,0,0,.6)}
+/* see-through: the page colour at low opacity plus a soft blur, so the work shows through while scrolling */
+body > .site-nav{background:color-mix(in srgb,var(--bg) 45%,transparent);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:none}
+body > .site-nav.scrolled{box-shadow:0 1px 0 rgba(255,255,255,.06)}
+body > .site-nav a{text-shadow:0 1px 6px rgba(0,0,0,.35)}
 body > .site-nav a{color:#fff}
 body > .site-nav a::after{background:#fff}
 body > .site-nav a:focus-visible{outline-color:#fff}

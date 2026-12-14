@@ -9,9 +9,8 @@
 <link rel="stylesheet" href="assets/nav.css">
 <style>
 :root{--bg:#3c0a0a;--title:#efdede;--text:#eedede}
-.mascots img{animation:none}
-.mascots.in img{animation:hop 2.8s ease-in-out .9s 2}
-@keyframes hop{0%,100%{transform:none}25%{transform:translateY(-6px)}50%{transform:none}75%{transform:translateY(-3px)}}
+/* mascots stay still: no hop, no hover zoom */
+.card.mascots:hover>img{transform:none}
 </style>
 </head>
 <body>
