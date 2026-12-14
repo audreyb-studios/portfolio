@@ -32,11 +32,10 @@ img{display:block;max-width:none;user-select:none;pointer-events:none}
 
 <!-- ============ INTRO ============ -->
 <style>
-#intro{position:fixed;inset:0;z-index:50;background:var(--wash);overflow:hidden;transition:opacity .9s ease,transform .9s cubic-bezier(.7,0,.3,1)}
+#intro{--ds:min(calc(100vw / 1512),calc(100vh / 982));--ws:calc(var(--ds) * .78);--cs:calc(var(--ds) * .74);position:fixed;inset:0;z-index:50;background:var(--wash);overflow:hidden;transition:opacity .9s ease,transform .9s cubic-bezier(.7,0,.3,1)}
 #intro.leave{opacity:0;transform:translateY(-6%);pointer-events:none}
 #intro .frame{position:absolute;left:50%;top:50%;width:calc(1512*var(--iu));height:calc(982*var(--iu));transform:translate(-50%,-50%)}
 #intro .grid{position:absolute;inset:0;width:100%;height:100%;background:url(assets/grid.png) center/100% 100%;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease,transform 1.8s cubic-bezier(.2,.7,.2,1)}
-#intro.loading .grid{opacity:.5;transform:scale(1.03)}
 .play #intro .grid{opacity:1;transform:none}
 /* stars -> "Hello, I am": slow, overlapping cross-fade */
 #intro .decor{position:absolute;inset:0;transition:opacity 1.5s cubic-bezier(.4,0,.2,1),transform 1.8s cubic-bezier(.4,0,.2,1)}
@@ -44,7 +43,7 @@ img{display:block;max-width:none;user-select:none;pointer-events:none}
 #intro.text-on .grid{opacity:0;transition:opacity 1.8s cubic-bezier(.4,0,.2,1)}
 
 /* ---------- 2000s game loader ---------- */
-#loader{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;
+#loader{position:absolute;inset:0;z-index:5;display:grid;place-content:center;padding-bottom:9vh;justify-items:center;gap:14px;text-align:center;
   transition:opacity .9s ease,transform 1.1s cubic-bezier(.6,0,.2,1),filter .9s ease}
 #loader::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(235,130,202,.07) 0 1px,transparent 1px 3px)}
 #loader.out{opacity:0;transform:scale(1.12);filter:blur(6px);pointer-events:none}
@@ -70,6 +69,9 @@ img{display:block;max-width:none;user-select:none;pointer-events:none}
 .ld-spark{position:absolute;width:26px;animation:twinkle 1.4s ease-in-out infinite}
 @media (max-width:600px){.ld-bar{height:26px}}
 #intro .decor img{position:absolute}
+/* the wave runs from just past the left edge to the right-hand cluster, hugging the bottom of the screen */
+#intro .dwave{position:absolute;left:-3vw;width:89vw;bottom:calc(40*var(--ds));height:calc(362*var(--ws))}
+#intro .dwave .wave{left:0;width:100%}
 body:not(.play) #intro .decor{visibility:hidden}
 /* reveal: wave draws left to right */
 .wave{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.65,0,.35,1)}
@@ -109,6 +111,31 @@ body:not(.play) #intro .decor{visibility:hidden}
 </style>
 <section id="intro" class="loading" aria-label="Intro">
   <div class="grid"></div>
+  <div class="decor" aria-hidden="true">
+    <div class="dwave">
+      <img class="wave" src="assets/wave-stroke.png" style="top:calc(7*var(--ws));height:calc(355*var(--ws))" alt="">
+      <img class="wave late" src="assets/wave-halftone.png" style="top:0;height:calc(312*var(--ws))" alt="">
+      <img class="pop" src="assets/halftone-circle.png" style="--t:0.5s;left:calc(3vw + 40*var(--cs));top:calc(-16*var(--cs));width:calc(176*var(--cs))" alt="">
+      <img class="spin" src="assets/ring-pink-77.png" style="--t:0.9s;left:calc(3vw + 102*var(--cs));top:calc(179*var(--cs));width:calc(77*var(--cs))" alt="">
+      <img class="spin" src="assets/ring-pink-133.png" style="--t:0.7s;left:calc(3vw + 302*var(--cs));top:calc(-52*var(--cs));width:calc(133*var(--cs))" alt="">
+      <img class="pop" src="assets/dot-pink-88.png" style="--t:0.8s;left:calc(3vw + 325*var(--cs));top:calc(-29*var(--cs));width:calc(88*var(--cs))" alt="">
+      <img class="pop" src="assets/star-outer.png" style="--t:0.6s;left:calc(3vw + 111*var(--cs));top:calc(26*var(--cs));width:calc(208*var(--cs))" alt="">
+      <img class="pop" src="assets/star-inner.png" style="--t:0.75s;left:calc(3vw + 129*var(--cs));top:calc(45*var(--cs));width:calc(172*var(--cs))" alt="">
+      <img class="tw" src="assets/sparkle.png" style="--t:1.05s;left:calc(3vw + 166*var(--cs));top:calc(-26*var(--cs));width:calc(51*var(--cs))" alt="">
+      <img class="flt" src="assets/flower-blue.png" style="--t:1s;left:calc(3vw + 271*var(--cs));top:calc(-16*var(--cs));width:calc(92*var(--cs))" alt="">
+      <img class="flt" src="assets/flower-center.png" style="--t:1.1s;left:calc(3vw + 302*var(--cs));top:calc(12*var(--cs));width:calc(29*var(--cs))" alt="">
+      <img class="spin" src="assets/burst-yellow.png" style="--t:1.15s;left:calc(3vw + 302*var(--cs));top:calc(160*var(--cs));width:calc(72*var(--cs))" alt="">
+      <img class="spin" src="assets/ring-pink-77.png" style="--t:1.2s;left:calc(100% + -44*var(--cs));top:calc(51*var(--cs));width:calc(77*var(--cs))" alt="">
+      <img class="pop" src="assets/dot-pink-48.png" style="--t:1.25s;left:calc(100% + -30*var(--cs));top:calc(66*var(--cs));width:calc(48*var(--cs))" alt="">
+      <img class="tw" src="assets/sparkle.png" style="--t:1.4s;left:calc(100% + -55*var(--cs));top:calc(101*var(--cs));width:calc(51*var(--cs))" alt="">
+      <img class="pop" src="assets/dot-blue-35.png" style="--t:1.3s;left:calc(100% + -95*var(--cs));top:calc(84*var(--cs));width:calc(35*var(--cs))" alt="">
+      <img class="pop" src="assets/dot-blue-22.png" style="--t:1.35s;left:calc(100% + -88*var(--cs));top:calc(91*var(--cs));width:calc(22*var(--cs))" alt="">
+      <img class="pop" src="assets/dot-pink-17.png" style="--t:1.45s;left:calc(100% + 43*var(--cs));top:calc(127*var(--cs));width:calc(17*var(--cs))" alt="">
+      <img class="pop" src="assets/dot-pink-11.png" style="--t:1.5s;left:calc(100% + 46*var(--cs));top:calc(130*var(--cs));width:calc(11*var(--cs))" alt="">
+      <img class="flt" src="assets/flower-yellow.png" style="--t:1.35s;left:calc(100% + -30*var(--cs));top:calc(156*var(--cs));width:calc(73*var(--cs))" alt="">
+      <img class="flt" src="assets/flower-center.png" style="--t:1.45s;left:calc(100% + -8*var(--cs));top:calc(176*var(--cs));width:calc(29*var(--cs))" alt="">
+    </div>
+  </div>
   <div id="loader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
     <div class="ld-halo"></div>
     <img class="ld-star" src="assets/star-full.png" alt="">
@@ -120,31 +147,6 @@ body:not(.play) #intro .decor{visibility:hidden}
     <img class="ld-spark" src="assets/sparkle.png" style="left:calc(50% + 70px);top:calc(50% - 110px);width:18px;animation-delay:.9s" alt="">
   </div>
   <div class="frame">
-    <div class="decor" aria-hidden="true">
-      <img class="wave" src="assets/wave-stroke.png" style="left:0;top:calc(555*var(--iu));width:calc(1271*var(--iu))" alt="">
-      <img class="wave late" src="assets/wave-halftone.png" style="left:0;top:calc(548*var(--iu));width:calc(1271*var(--iu))" alt="">
-      <!-- left cluster -->
-      <img class="pop" src="assets/halftone-circle.png" style="--t:.5s;left:calc(40*var(--iu));top:calc(532*var(--iu));width:calc(176*var(--iu))" alt="">
-      <img class="spin" src="assets/ring-pink-77.png" style="--t:.9s;left:calc(102*var(--iu));top:calc(727*var(--iu));width:calc(77*var(--iu))" alt="">
-      <img class="spin" src="assets/ring-pink-133.png" style="--t:.7s;left:calc(302*var(--iu));top:calc(496*var(--iu));width:calc(133*var(--iu))" alt="">
-      <img class="pop" src="assets/dot-pink-88.png" style="--t:.8s;left:calc(325*var(--iu));top:calc(519*var(--iu));width:calc(88*var(--iu))" alt="">
-      <img class="pop" src="assets/star-outer.png" style="--t:.6s;left:calc(111*var(--iu));top:calc(574*var(--iu));width:calc(208*var(--iu))" alt="">
-      <img class="pop" src="assets/star-inner.png" style="--t:.75s;left:calc(129*var(--iu));top:calc(593*var(--iu));width:calc(172*var(--iu))" alt="">
-      <img class="tw" src="assets/sparkle.png" style="--t:1.05s;left:calc(166*var(--iu));top:calc(522*var(--iu));width:calc(51*var(--iu))" alt="">
-      <img class="flt" src="assets/flower-blue.png" style="--t:1s;left:calc(271*var(--iu));top:calc(532*var(--iu));width:calc(92*var(--iu))" alt="">
-      <img class="flt" src="assets/flower-center.png" style="--t:1.1s;left:calc(302*var(--iu));top:calc(560*var(--iu));width:calc(29*var(--iu))" alt="">
-      <img class="spin" src="assets/burst-yellow.png" style="--t:1.15s;left:calc(302*var(--iu));top:calc(708*var(--iu));width:calc(72*var(--iu))" alt="">
-      <!-- right cluster -->
-      <img class="spin" src="assets/ring-pink-77.png" style="--t:1.2s;left:calc(1227*var(--iu));top:calc(599*var(--iu));width:calc(77*var(--iu))" alt="">
-      <img class="pop" src="assets/dot-pink-48.png" style="--t:1.25s;left:calc(1241*var(--iu));top:calc(614*var(--iu));width:calc(48*var(--iu))" alt="">
-      <img class="tw" src="assets/sparkle.png" style="--t:1.4s;left:calc(1216*var(--iu));top:calc(649*var(--iu));width:calc(51*var(--iu))" alt="">
-      <img class="pop" src="assets/dot-blue-35.png" style="--t:1.3s;left:calc(1176*var(--iu));top:calc(632*var(--iu));width:calc(35*var(--iu))" alt="">
-      <img class="pop" src="assets/dot-blue-22.png" style="--t:1.35s;left:calc(1183*var(--iu));top:calc(639*var(--iu));width:calc(22*var(--iu))" alt="">
-      <img class="pop" src="assets/dot-pink-17.png" style="--t:1.45s;left:calc(1314*var(--iu));top:calc(675*var(--iu));width:calc(17*var(--iu))" alt="">
-      <img class="pop" src="assets/dot-pink-11.png" style="--t:1.5s;left:calc(1317*var(--iu));top:calc(678*var(--iu));width:calc(11*var(--iu))" alt="">
-      <img class="flt" src="assets/flower-yellow.png" style="--t:1.35s;left:calc(1241*var(--iu));top:calc(704*var(--iu));width:calc(73*var(--iu))" alt="">
-      <img class="flt" src="assets/flower-center.png" style="--t:1.45s;left:calc(1263*var(--iu));top:calc(724*var(--iu));width:calc(29*var(--iu))" alt="">
-    </div>
     <div class="itext">
       <p class="hello">Hello, I am</p>
       <h1 class="typed display" aria-live="polite"><span id="typed"></span><span class="caret" aria-hidden="true"></span></h1>
@@ -278,7 +280,7 @@ body:not(.play) #intro .decor{visibility:hidden}
       else { im.addEventListener('load', () => loaded++, { once: true }); im.addEventListener('error', () => loaded++, { once: true }); }
     });
     let fontsReady = false; (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => fontsReady = true);
-    const t0 = performance.now(), MIN = 2300, MAX = 7000;
+    const t0 = performance.now(), MIN = 3000, MAX = 7000;
     let p = 0;
     while (p < 100 && !done) {
       const t = performance.now() - t0;
@@ -292,18 +294,16 @@ body:not(.play) #intro .decor{visibility:hidden}
 
   async function run() {
     if (reduce) return finishIntro();
-    await load();
+    await wait(80);
+    intro.classList.remove('loading');
+    body.classList.add('play');            // stars, flowers and wave reveal around the loader...
+    await load();                          // ...while the bar fills
     if (done) return;
     document.getElementById('ldText').textContent = 'READY!';
     loader.classList.add('done');
     await wait(1100);
-    loader.classList.add('out');           // loader melts away...
-    await wait(250);
-    intro.classList.remove('loading');
-    body.classList.add('play');            // ...straight into the stars reveal
-    await wait(3100);
-    if (done) return;
-    intro.classList.add('text-on');        // stars drift off while "Hello, I am" fades in
+    loader.classList.add('out');           // loader and scene clear together
+    intro.classList.add('text-on');        // while "Hello, I am" fades in
     await wait(1500);
     for (let i = 0; i < words.length; i++) {
       await type(words[i]);
