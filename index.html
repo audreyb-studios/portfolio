@@ -65,12 +65,9 @@ img{display:block;max-width:none;user-select:none;pointer-events:none}
   background:none;border:0;cursor:pointer;color:var(--pink);font:400 max(17px,calc(32*var(--iu)))/1.2 "Maven Pro",sans-serif;padding:8px 16px}
 #intro.cta-on .cta{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 #intro .cta .btn{width:max(64px,calc(92*var(--iu)));height:max(30px,calc(42*var(--iu)));background:#d9d9d9;border-radius:4px;display:grid;place-items:center;transition:background .2s,transform .2s}
-#intro .cta .btn svg{width:60%;animation:nudge 1.4s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateY(3px)}}
+#intro .cta .btn svg{width:60%}
 #intro .cta:hover .btn,#intro .cta:focus-visible .btn{background:#f6c6e7}
 #intro .cta:focus-visible{outline:2px solid var(--pink);outline-offset:4px;border-radius:6px}
-#skip{position:absolute;right:20px;top:16px;z-index:2;background:rgba(255,255,255,.6);border:1px solid #f0cfe6;color:var(--ink);border-radius:999px;font:500 13px "Maven Pro",sans-serif;padding:10px 16px;min-height:44px;cursor:pointer}
-#skip:hover{background:#fff}
 @media (max-aspect-ratio:1/1){
   #intro .itext{left:24px;right:24px;top:auto;bottom:calc(50% - 10px)}
   #intro .frame{overflow:visible}
@@ -80,7 +77,6 @@ img{display:block;max-width:none;user-select:none;pointer-events:none}
 }
 </style>
 <section id="intro" aria-label="Intro">
-  <button id="skip" type="button">Skip intro</button>
   <div class="grid"></div>
   <div class="frame">
     <div class="decor" aria-hidden="true">
@@ -145,11 +141,14 @@ nav a:hover::after,nav a:focus-visible::after,nav a[aria-current]::after{transfo
 
 <!-- ============ HOMEPAGE: PROJECTS ============ -->
 <style>
-#projects{position:relative;min-height:max(100svh,calc(979*var(--u)));background:var(--wash);overflow:hidden;display:grid;place-items:center;padding:60px 0}
+#projects{position:relative;min-height:100vh;min-height:100svh;background:var(--wash);overflow:hidden;display:grid;place-items:center;padding:40px 0}
+#projects .tr,#projects .bl{position:absolute;z-index:1;pointer-events:none}
+#projects .tr{top:0;right:0;width:calc(229*var(--u));height:calc(240*var(--u))}
+#projects .bl{left:0;bottom:0;width:calc(380*var(--u));height:calc(350*var(--u))}
 #projects::before{content:"";position:absolute;inset:0;background:url(assets/grid.png) center/100% 100%}
 #projects .d{z-index:1}
 #projects h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.cats{position:relative;z-index:2;display:grid;gap:max(12px,calc(22*var(--u)));width:min(calc(100% - 40px),max(calc(908*var(--u)),600px));margin:calc(-60*var(--u)) 0 0;padding:0;list-style:none}
+.cats{position:relative;z-index:2;display:grid;gap:max(12px,calc(22*var(--u)));width:min(calc(100% - 40px),max(calc(908*var(--u)),600px));margin:0;padding:0;list-style:none}
 .cats a{display:flex;align-items:center;justify-content:space-between;gap:16px;height:max(64px,calc(118*var(--u)));padding:0 calc(42*var(--u)) 0 max(20px,calc(42*var(--u)));border-radius:12px;
   background:var(--g);box-shadow:inset 0 4px 17.9px #dfdfdf;color:#fff;text-decoration:none;font:400 max(18px,calc(32*var(--u))) Michroma,sans-serif;
   transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s,filter .25s}
@@ -163,21 +162,23 @@ nav a:hover::after,nav a:focus-visible::after,nav a[aria-current]::after{transfo
 </style>
 <section id="projects" aria-labelledby="proj-h">
   <h2 id="proj-h">Projects</h2>
-  <div aria-hidden="true">
-    <img class="d" src="assets/ring-yellow-77.png" style="left:calc(1334*var(--u));top:calc(61*var(--u));width:calc(77*var(--u))" alt="">
-    <img class="d" src="assets/dot-yellow-48.png" style="left:calc(1348*var(--u));top:calc(76*var(--u));width:calc(48*var(--u))" alt="">
-    <img class="d" src="assets/sparkle.png" style="left:calc(1323*var(--u));top:calc(111*var(--u));width:calc(51*var(--u))" alt="">
-    <img class="d" src="assets/cluster-blue.png" style="left:calc(1283*var(--u));top:calc(94*var(--u));width:calc(35*var(--u))" alt="">
-    <img class="d" src="assets/cluster-pink.png" style="left:calc(1421*var(--u));top:calc(137*var(--u));width:calc(17*var(--u))" alt="">
-    <img class="d" src="assets/flower-yellow-full.png" style="left:calc(1348*var(--u));top:calc(166*var(--u));width:calc(73*var(--u))" alt="">
-    <img class="d" src="assets/ring-pink-77.png" style="left:calc(101*var(--u));top:calc(836*var(--u));width:calc(77*var(--u))" alt="">
-    <img class="d" src="assets/halftone-circle-2.png" style="left:calc(25*var(--u));top:calc(650*var(--u));width:calc(176*var(--u))" alt="">
-    <img class="d" src="assets/star-outer.png" style="left:calc(110*var(--u));top:calc(683*var(--u));width:calc(208*var(--u))" alt="">
-    <img class="d" src="assets/star-inner.png" style="left:calc(128*var(--u));top:calc(702*var(--u));width:calc(172*var(--u))" alt="">
-    <img class="d" src="assets/sparkle.png" style="left:calc(165*var(--u));top:calc(631*var(--u));width:calc(51*var(--u))" alt="">
-    <img class="d" src="assets/flower-blue.png" style="left:calc(55*var(--u));top:calc(638*var(--u));width:calc(92*var(--u))" alt="">
-    <img class="d" src="assets/flower-center.png" style="left:calc(86*var(--u));top:calc(666*var(--u));width:calc(29*var(--u))" alt="">
-    <img class="d" src="assets/burst-yellow.png" style="left:calc(301*var(--u));top:calc(817*var(--u));width:calc(72*var(--u))" alt="">
+  <div class="tr" aria-hidden="true">
+    <img class="d" src="assets/ring-yellow-77.png" style="left:calc(51*var(--u));top:calc(61*var(--u));width:calc(77*var(--u))" alt="">
+    <img class="d" src="assets/dot-yellow-48.png" style="left:calc(65*var(--u));top:calc(76*var(--u));width:calc(48*var(--u))" alt="">
+    <img class="d" src="assets/sparkle.png" style="left:calc(40*var(--u));top:calc(111*var(--u));width:calc(51*var(--u))" alt="">
+    <img class="d" src="assets/cluster-blue.png" style="left:calc(0*var(--u));top:calc(94*var(--u));width:calc(35*var(--u))" alt="">
+    <img class="d" src="assets/cluster-pink.png" style="left:calc(138*var(--u));top:calc(137*var(--u));width:calc(17*var(--u))" alt="">
+    <img class="d" src="assets/flower-yellow-full.png" style="left:calc(65*var(--u));top:calc(166*var(--u));width:calc(73*var(--u))" alt="">
+  </div>
+  <div class="bl" aria-hidden="true">
+    <img class="d" src="assets/ring-pink-77.png" style="left:calc(101*var(--u));top:calc(204*var(--u));width:calc(77*var(--u))" alt="">
+    <img class="d" src="assets/halftone-circle-2.png" style="left:calc(25*var(--u));top:calc(18*var(--u));width:calc(176*var(--u))" alt="">
+    <img class="d" src="assets/star-outer.png" style="left:calc(110*var(--u));top:calc(51*var(--u));width:calc(208*var(--u))" alt="">
+    <img class="d" src="assets/star-inner.png" style="left:calc(128*var(--u));top:calc(70*var(--u));width:calc(172*var(--u))" alt="">
+    <img class="d" src="assets/sparkle.png" style="left:calc(165*var(--u));top:calc(-1*var(--u));width:calc(51*var(--u))" alt="">
+    <img class="d" src="assets/flower-blue.png" style="left:calc(55*var(--u));top:calc(6*var(--u));width:calc(92*var(--u))" alt="">
+    <img class="d" src="assets/flower-center.png" style="left:calc(86*var(--u));top:calc(34*var(--u));width:calc(29*var(--u))" alt="">
+    <img class="d" src="assets/burst-yellow.png" style="left:calc(301*var(--u));top:calc(185*var(--u));width:calc(72*var(--u))" alt="">
   </div>
   <ul class="cats">
     <li><a href="logo-branding.html" style="--g:linear-gradient(179.3deg,#8bc626 15.7%,#446012 139%);--sh:#5c8a17">Logo &amp; Branding<img src="assets/arrow.png" alt=""></a></li>
@@ -252,7 +253,6 @@ nav a:hover::after,nav a:focus-visible::after,nav a[aria-current]::after{transfo
   }
 
   document.getElementById('see').addEventListener('click', () => enterSite('projects'));
-  document.getElementById('skip').addEventListener('click', () => enterSite());
   addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.contains(intro)) enterSite(); });
 
   // projects reveal + wave draw on scroll

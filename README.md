@@ -4,7 +4,7 @@ Static site: open `index.html` in a browser, or serve the folder (e.g. GitHub Pa
 
 - **Intro**: stars, flowers and the wave pop in over the pink grid, then "Hello, I am" types
   *Livia Audrey → a UI UX designer, → Graphic Designer, → Web Designer*, and the
-  "see my projects" button appears. "Skip intro" (or Esc) jumps straight to the homepage.
+  "see my projects" button appears. Esc jumps straight to the homepage.
 - **Homepage**: hero with nav, projects section (Logo & Branding / App UI UX / Web Design), wave band.
 - Fonts (Michroma, Maven Pro) and all Figma decorations are self-hosted in `assets/`.
 - **Logo & Branding** (`logo-branding.html`): opened from the green homepage button. Four project
