@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Logo and branding page of a designer portfolio. Three window-style project cards with grey title bars show a red RHD rescue team polo shirt design, the xNinja logo and the 101Form logo, each with a green Click to See More button. Soft pink grid background with a dotted wave and pink star.">
 <link rel="preload" href="assets/fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/footer.css">
 <style>
 @font-face{font-family:Michroma;src:url(assets/fonts/michroma.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Maven Pro";src:url(assets/fonts/maven-pro.woff2) format("woff2");font-display:swap}
@@ -85,7 +86,7 @@ h1{font:400 max(30px,calc(52*var(--u)))/1.15 Michroma,sans-serif;color:var(--mag
 
 <!-- bottom band: grid, dotted wave, star -->
 <style>
-.band{position:relative;height:max(320px,calc(774*var(--u)));margin-top:calc(-260*var(--u));overflow:hidden}
+.band{position:relative;height:calc(max(320px,calc(774*var(--u))) + var(--foot-h) - calc(40*var(--u)));margin-top:calc(-260*var(--u));overflow:hidden}
 .band::before{content:"";position:absolute;inset:0;background:url(assets/grid.png) bottom/100% auto no-repeat}
 .band img{position:absolute}
 .band .wave{left:0;top:calc(399*var(--u));width:calc(1271*var(--u));clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.65,0,.35,1)}
@@ -95,9 +96,18 @@ h1{font:400 max(30px,calc(52*var(--u)))/1.15 Michroma,sans-serif;color:var(--mag
 @keyframes bob{50%{transform:translateY(calc(-10*var(--u))) rotate(6deg)}}
 @media (max-width:820px){.band{margin-top:0}}
 </style>
-<div class="band" aria-hidden="true">
-  <img class="wave" src="assets/wave-halftone.png" alt="">
-  <img class="star" src="assets/star-full.png" alt="">
+<div class="band">
+  <img class="wave" src="assets/wave-halftone.png" alt="" aria-hidden="true">
+  <img class="star" src="assets/star-full.png" alt="" aria-hidden="true">
+  <footer class="site-foot">
+    <div class="sf-brand"><strong>Livia Audrey</strong><span>UI UX Designer · Graphic Designer · Web Designer</span></div>
+    <nav aria-label="Footer">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#about">About Me</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <p class="sf-copy">© 2026 Livia Audrey</p>
+  </footer>
 </div>
 
 <script>

@@ -7,6 +7,7 @@
 <meta name="claude:search" content="Personal design portfolio for Livia Audrey, a UI UX, graphic and web designer. Opens with an animated intro where pink stars, flowers and a wave pop onto a soft pink grid, then a typed greeting cycles through her roles. The homepage has a hero with her name, and glossy gradient buttons for Logo and Branding, App UI UX and Web Design projects.">
 <link rel="preload" href="assets/fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/footer.css">
 <style>
 @font-face{font-family:Michroma;src:url(assets/fonts/michroma.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Maven Pro";src:url(assets/fonts/maven-pro.woff2) format("woff2");font-display:swap}
@@ -228,12 +229,21 @@ body:not(.play) #intro .decor{visibility:hidden}
 
 <!-- ============ HOMEPAGE: WAVE BAND ============ -->
 <style>
-#more{position:relative;height:max(60svh,calc(979*var(--u)));background:linear-gradient(180deg,#fff6fe 0%,#fff 37%);overflow:hidden}
+#more{position:relative;height:calc(max(60svh,calc(979*var(--u))) + var(--foot-h) - calc(60*var(--u)));background:linear-gradient(180deg,#fff6fe 0%,#fff 37%);overflow:hidden}
 #more img{left:0;top:calc(548*var(--u));width:calc(1271*var(--u));clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.65,0,.35,1)}
 #more.in img{clip-path:inset(0 0 0 0)}
 </style>
-<section id="more" aria-hidden="true">
-  <img class="d" src="assets/wave-halftone.png" alt="">
+<section id="more">
+  <img class="d" src="assets/wave-halftone.png" alt="" aria-hidden="true">
+  <footer class="site-foot">
+    <div class="sf-brand"><strong>Livia Audrey</strong><span>UI UX Designer · Graphic Designer · Web Designer</span></div>
+    <nav aria-label="Footer">
+      <a href="#home">Home</a>
+      <a href="index.html#about">About Me</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <p class="sf-copy">© 2026 Livia Audrey</p>
+  </footer>
 </section>
 
 <script>
