@@ -10,3 +10,5 @@ Static site: open `index.html` in a browser, or serve the folder (e.g. GitHub Pa
 - **Logo & Branding** (`logo-branding.html`): opened from the green homepage button. Four project
   windows (RHD shirt design, xNinja, 101Form, xPixelFox) with "Click to See More" buttons.
   Links back to `index.html#home` skip the intro.
+- **Case studies**: `shirt-design.html` (RHD UC shirt) and `xninja-branding.html`, opened from the Logo & Branding
+  windows. Each frame fades and rises into view as you scroll (`assets/reveal.js`); shared styles in `assets/case.css`.
