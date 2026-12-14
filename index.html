@@ -6,6 +6,7 @@
 <title>Livia Audrey · Portfolio</title>
 <meta name="claude:search" content="Personal design portfolio for Livia Audrey, a UI UX, graphic and web designer. Opens with an animated intro where pink stars, flowers and a wave pop onto a soft pink grid, then a typed greeting cycles through her roles. The homepage has a hero with her name, and glossy gradient buttons for Logo and Branding, App UI UX and Web Design projects.">
 <link rel="preload" href="assets/fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/nav.css">
 <style>
 @font-face{font-family:Michroma;src:url(assets/fonts/michroma.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Maven Pro";src:url(assets/fonts/maven-pro.woff2) format("woff2");font-display:swap}
@@ -59,7 +60,7 @@ img{display:block;max-width:none;user-select:none;pointer-events:none}
 #intro .hello{font-size:calc(48*var(--iu));opacity:0;transform:translateY(calc(30*var(--iu))) scale(.9);transform-origin:left;transition:opacity .6s ease,transform .7s cubic-bezier(.34,1.56,.64,1)}
 #intro.text-on .hello{opacity:1;transform:none}
 #intro .typed{font-size:calc(121*var(--iu));margin:calc(14*var(--iu)) 0 0;min-height:1.2em;white-space:nowrap;-webkit-text-stroke-width:max(1px,calc(2*var(--iu)))}
-#intro .typed .caret{background:var(--blue);opacity:0}
+#intro .typed .caret{background:linear-gradient(#febdea,#fd7fd5);opacity:0}
 #intro.text-on .typed .caret{opacity:1}
 #intro .cta{position:absolute;left:50%;top:calc(819*var(--iu));transform:translate(-50%,20px);display:flex;flex-direction:column;align-items:center;gap:calc(16*var(--iu));opacity:0;pointer-events:none;transition:opacity .7s ease,transform .7s ease;
   background:none;border:0;cursor:pointer;color:var(--pink);font:400 max(17px,calc(32*var(--iu)))/1.2 "Maven Pro",sans-serif;padding:8px 16px}
@@ -117,22 +118,18 @@ img{display:block;max-width:none;user-select:none;pointer-events:none}
 
 <!-- ============ HOMEPAGE: HERO ============ -->
 <style>
-nav{position:absolute;left:0;right:0;top:0;display:flex;justify-content:center;gap:calc(73*var(--u));padding-top:max(24px,calc(75*var(--u)));z-index:3;flex-wrap:wrap}
-nav a{font:400 max(13px,calc(20*var(--u))) Michroma,sans-serif;color:var(--ink);text-decoration:none;padding:10px 6px;position:relative}
-nav a::after{content:"";position:absolute;left:6px;right:6px;bottom:4px;height:2px;background:var(--stroke);transform:scaleX(0);transition:transform .25s}
-nav a:hover::after,nav a:focus-visible::after,nav a[aria-current]::after{transform:scaleX(1)}
-#home{position:relative;min-height:max(100svh,calc(979*var(--u)));background:var(--wash);display:flex;align-items:center;padding:calc(80*var(--u)) calc(100*var(--u)) 0;overflow:hidden}
+#home{position:relative;min-height:calc(100svh - var(--navh));background:linear-gradient(180deg,#fff 0%,#fff 100%);display:flex;align-items:center;padding:0 calc(100*var(--u)) calc(40*var(--u));overflow:hidden}
 #home .hello{font-size:max(22px,calc(48*var(--u)))}
 #home h2{font-size:max(34px,calc(121*var(--u)));margin:calc(14*var(--u)) 0 0 calc(8*var(--u));white-space:nowrap;min-height:1.2em}
 #home h2 .caret{background:linear-gradient(#febdea,#fd7fd5)}
-@media (max-width:700px){#home{padding:80px 24px 0}#home h2{font-size:clamp(28px,8.4vw,56px);white-space:normal;min-height:2.4em}}
+@media (max-width:700px){#home{padding:0 24px 40px}#home h2{font-size:clamp(28px,8.4vw,56px);white-space:normal;min-height:2.4em}}
 </style>
+<nav class="site-nav" aria-label="Main">
+  <a href="#home" aria-current="page">Home</a>
+  <a href="index.html#about">About Me</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
 <header id="home">
-  <nav aria-label="Main">
-    <a href="#home" aria-current="page">Home</a>
-    <a href="#about">About Me</a>
-    <a href="#contact">Contact</a>
-  </nav>
   <div>
     <p class="hello">Hello, I am</p>
     <h2 class="display" aria-label="Livia Audrey: Graphic Designer, UI UX Designer, Web Designer"><span id="heroTyped" aria-hidden="true">Livia Audrey</span><span class="caret" aria-hidden="true"></span></h2>
@@ -141,7 +138,7 @@ nav a:hover::after,nav a:focus-visible::after,nav a[aria-current]::after{transfo
 
 <!-- ============ HOMEPAGE: PROJECTS ============ -->
 <style>
-#projects{position:relative;min-height:100vh;min-height:100svh;background:var(--wash);overflow:hidden;display:grid;place-items:center;padding:40px 0}
+#projects{position:relative;min-height:calc(100vh - var(--navh));min-height:calc(100svh - var(--navh));background:var(--wash);overflow:hidden;display:grid;place-items:center;padding:40px 0}
 #projects .tr,#projects .bl{position:absolute;z-index:1;pointer-events:none}
 #projects .tr{top:0;right:0;width:calc(229*var(--u));height:calc(240*var(--u))}
 #projects .bl{left:0;bottom:0;width:calc(380*var(--u));height:calc(350*var(--u))}
@@ -288,5 +285,6 @@ nav a:hover::after,nav a:focus-visible::after,nav a[aria-current]::after{transfo
   else run();
 }
 </script>
+<script src="assets/nav.js"></script>
 </body>
 </html>

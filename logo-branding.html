@@ -6,6 +6,7 @@
 <title>Logo and Branding · Livia Audrey</title>
 <meta name="claude:search" content="Logo and branding page of a designer portfolio. Four window-style project cards with grey title bars show a red RHD rescue team polo shirt design, the xNinja logo, a 101Form logo and brochure project, and an xPixelFox illustration project, each with a green Click to See More button. Soft pink grid background with a dotted wave and pink star.">
 <link rel="preload" href="assets/fonts/michroma.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/nav.css">
 <style>
 @font-face{font-family:Michroma;src:url(assets/fonts/michroma.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Maven Pro";src:url(assets/fonts/maven-pro.woff2) format("woff2");font-display:swap}
@@ -19,22 +20,11 @@ img{display:block;max-width:100%}
 </head>
 <body>
 
-<!-- top strip + nav (same as homepage) -->
-<style>
-.strip{position:relative;height:max(64px,calc(86*var(--u)));overflow:hidden}
-.strip::before{content:"";position:absolute;inset:0;background:url(assets/grid.png) top/100% auto no-repeat;opacity:.9}
-nav{position:relative;display:flex;justify-content:center;gap:calc(73*var(--u));padding-top:max(14px,calc(28*var(--u)));flex-wrap:wrap}
-nav a{font:400 max(13px,calc(20*var(--u))) Michroma,sans-serif;color:var(--ink);text-decoration:none;padding:10px 6px;position:relative}
-nav a::after{content:"";position:absolute;left:6px;right:6px;bottom:4px;height:2px;background:var(--stroke);transform:scaleX(0);transition:transform .25s}
-nav a:hover::after,nav a:focus-visible::after{transform:scaleX(1)}
-</style>
-<div class="strip">
-  <nav aria-label="Main">
-    <a href="index.html#home">Home</a>
-    <a href="index.html#about">About Me</a>
-    <a href="index.html#contact">Contact</a>
-  </nav>
-</div>
+<nav class="site-nav" aria-label="Main">
+  <a href="index.html#home">Home</a>
+  <a href="index.html#about">About Me</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
 
 <!-- title + project windows -->
 <style>
@@ -128,5 +118,6 @@ h1{font:400 max(30px,calc(52*var(--u)))/1.15 Michroma,sans-serif;color:var(--mag
   });
 }
 </script>
+<script src="assets/nav.js"></script>
 </body>
 </html>
