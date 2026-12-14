@@ -2,7 +2,7 @@
 
 Static site: open `index.html` in a browser, or serve the folder (e.g. GitHub Pages).
 
-- **Intro**: stars, flowers and the wave pop in over the pink grid, then "Hello, I am" types
+- **Intro**: a 2000s-game-style NOW LOADING screen (spinning star, segmented candy-pink bar, % counter), then stars, flowers and the wave pop in over the pink grid, then "Hello, I am" types
   *Livia Audrey → a UI UX designer, → Graphic Designer, → Web Designer*, and the
   "see my projects" button appears. Esc jumps straight to the homepage.
 - **Homepage**: hero with nav, projects section (Logo & Branding / App UI UX / Web Design), wave band.

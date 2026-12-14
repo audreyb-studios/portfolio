@@ -36,11 +36,41 @@ img{display:block;max-width:none;user-select:none;pointer-events:none}
 #intro.leave{opacity:0;transform:translateY(-6%);pointer-events:none}
 #intro .frame{position:absolute;left:50%;top:50%;width:calc(1512*var(--iu));height:calc(982*var(--iu));transform:translate(-50%,-50%)}
 #intro .grid{position:absolute;inset:0;width:100%;height:100%;background:url(assets/grid.png) center/100% 100%;opacity:0;transform:scale(1.08);transition:opacity 1.2s ease,transform 1.8s cubic-bezier(.2,.7,.2,1)}
+#intro.loading .grid{opacity:.5;transform:scale(1.03)}
 .play #intro .grid{opacity:1;transform:none}
-#intro .decor{position:absolute;inset:0;transition:opacity .8s ease,transform 1s ease}
-#intro.text-on .decor{opacity:0;transform:translateY(calc(40*var(--iu))) scale(.97)}
-#intro.text-on .grid{opacity:.0;transition-duration:1s}
+/* stars -> "Hello, I am": slow, overlapping cross-fade */
+#intro .decor{position:absolute;inset:0;transition:opacity 1.5s cubic-bezier(.4,0,.2,1),transform 1.8s cubic-bezier(.4,0,.2,1)}
+#intro.text-on .decor{opacity:0;transform:translateY(calc(60*var(--iu))) scale(.98)}
+#intro.text-on .grid{opacity:0;transition:opacity 1.8s cubic-bezier(.4,0,.2,1)}
+
+/* ---------- 2000s game loader ---------- */
+#loader{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;
+  transition:opacity .9s ease,transform 1.1s cubic-bezier(.6,0,.2,1),filter .9s ease}
+#loader::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,rgba(235,130,202,.07) 0 1px,transparent 1px 3px)}
+#loader.out{opacity:0;transform:scale(1.12);filter:blur(6px);pointer-events:none}
+.ld-halo{position:absolute;left:50%;top:50%;width:min(520px,90vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.95) 0%,rgba(255,240,250,.7) 35%,rgba(255,211,245,0) 70%);z-index:-1}
+.ld-star{width:clamp(80px,8.5vw,120px);animation:coin 1.6s linear infinite,bob 1.6s ease-in-out infinite;filter:drop-shadow(0 6px 10px rgba(235,130,202,.45))}
+@keyframes coin{to{transform:rotateY(360deg)}}
+@keyframes bob{50%{translate:0 -8px}}
+.ld-title{margin:6px 0 0;font:400 clamp(13px,1.2vw,17px)/1 Michroma,sans-serif;letter-spacing:.24em;color:var(--pink)}
+.ld-title .dots i{font-style:normal;animation:dot 1.2s steps(1) infinite}
+.ld-title .dots i:nth-child(2){animation-delay:.2s}.ld-title .dots i:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,40%{opacity:0}41%,100%{opacity:1}}
+.ld-bar{position:relative;width:min(420px,72vw);height:30px;padding:4px;border-radius:999px;background:linear-gradient(#fff,#fbe8f5);
+  box-shadow:0 0 0 2px #f6c6e7,inset 0 2px 4px rgba(235,130,202,.25),0 10px 26px -10px rgba(235,130,202,.6)}
+.ld-segs{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;height:100%;border-radius:999px;overflow:hidden}
+.ld-segs i{border-radius:3px;background:rgba(246,198,231,.35);transition:background .15s}
+.ld-segs i.on{background:linear-gradient(180deg,#ffe3f6 0%,#fd9fdf 45%,#eb82ca 100%);box-shadow:inset 0 -2px 0 rgba(180,60,140,.25)}
+.ld-segs i:first-child{border-radius:999px 3px 3px 999px}.ld-segs i:last-child{border-radius:3px 999px 999px 3px}
+.ld-bar::after{content:"";position:absolute;left:10px;right:10px;top:5px;height:8px;border-radius:999px;background:linear-gradient(rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
+#loader.done .ld-segs i.on{animation:flash .45s steps(1) 3}
+@keyframes flash{50%{background:#fff}}
+.ld-pct{margin:2px 0 0;font:400 clamp(22px,2.2vw,30px)/1 Michroma,sans-serif;color:var(--fill);-webkit-text-stroke:1.4px var(--stroke);paint-order:stroke fill;font-variant-numeric:tabular-nums}
+.ld-spark{position:absolute;width:26px;animation:twinkle 1.4s ease-in-out infinite}
+@media (max-width:600px){.ld-bar{height:26px}}
 #intro .decor img{position:absolute}
+body:not(.play) #intro .decor{visibility:hidden}
 /* reveal: wave draws left to right */
 .wave{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.65,0,.35,1)}
 .play .wave{clip-path:inset(0 0 0 0)}
@@ -57,7 +87,7 @@ img{display:block;max-width:none;user-select:none;pointer-events:none}
 @keyframes float{50%{transform:translateY(calc(-8*var(--u)))}}
 /* intro text */
 #intro .itext{position:absolute;left:calc(100*var(--iu));top:calc(418*var(--iu));right:calc(60*var(--iu))}
-#intro .hello{font-size:calc(48*var(--iu));opacity:0;transform:translateY(calc(30*var(--iu))) scale(.9);transform-origin:left;transition:opacity .6s ease,transform .7s cubic-bezier(.34,1.56,.64,1)}
+#intro .hello{font-size:calc(48*var(--iu));opacity:0;transform:translateY(calc(30*var(--iu))) scale(.9);transform-origin:left;transition:opacity .9s ease .55s,transform 1s cubic-bezier(.34,1.56,.64,1) .55s}
 #intro.text-on .hello{opacity:1;transform:none}
 #intro .typed{font-size:calc(121*var(--iu));margin:calc(14*var(--iu)) 0 0;min-height:1.2em;white-space:nowrap;-webkit-text-stroke-width:max(1px,calc(2*var(--iu)))}
 #intro .typed .caret{background:linear-gradient(#febdea,#fd7fd5);opacity:0}
@@ -77,8 +107,18 @@ img{display:block;max-width:none;user-select:none;pointer-events:none}
   #intro .cta{top:auto;bottom:calc(-1 * (50svh - 50%) + 64px)}
 }
 </style>
-<section id="intro" aria-label="Intro">
+<section id="intro" class="loading" aria-label="Intro">
   <div class="grid"></div>
+  <div id="loader" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="ld-halo"></div>
+    <img class="ld-star" src="assets/star-full.png" alt="">
+    <p class="ld-title"><span id="ldText">NOW LOADING</span><span class="dots"><i>.</i><i>.</i><i>.</i></span></p>
+    <div class="ld-bar"><div class="ld-segs" id="ldSegs"></div></div>
+    <p class="ld-pct"><span id="ldPct">000</span>%</p>
+    <img class="ld-spark" src="assets/sparkle.png" style="left:calc(50% - min(250px,40vw));top:calc(50% - 10px)" alt="">
+    <img class="ld-spark" src="assets/sparkle.png" style="left:calc(50% + min(230px,38vw));top:calc(50% - 70px);animation-delay:.5s" alt="">
+    <img class="ld-spark" src="assets/sparkle.png" style="left:calc(50% + 70px);top:calc(50% - 110px);width:18px;animation-delay:.9s" alt="">
+  </div>
   <div class="frame">
     <div class="decor" aria-hidden="true">
       <img class="wave" src="assets/wave-stroke.png" style="left:0;top:calc(555*var(--iu));width:calc(1271*var(--iu))" alt="">
@@ -218,14 +258,53 @@ img{display:block;max-width:none;user-select:none;pointer-events:none}
     }
   }
 
+  // ---- 2000s-style loader: chunky segments that fill as the intro's images really load ----
+  const loader = document.getElementById('loader');
+  const segs = document.getElementById('ldSegs');
+  segs.innerHTML = '<i></i>'.repeat(16);
+  const segEls = [...segs.children];
+  const pctEl = document.getElementById('ldPct');
+  function setP(p) {
+    pctEl.textContent = String(p).padStart(3, '0');
+    loader.setAttribute('aria-valuenow', p);
+    const lit = Math.ceil(p / 100 * 16);
+    segEls.forEach((el, i) => el.classList.toggle('on', i < lit));
+  }
+  async function load() {
+    const imgs = [...intro.querySelectorAll('img')];
+    let loaded = 0;
+    imgs.forEach(im => {
+      if (im.complete) loaded++;
+      else { im.addEventListener('load', () => loaded++, { once: true }); im.addEventListener('error', () => loaded++, { once: true }); }
+    });
+    let fontsReady = false; (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => fontsReady = true);
+    const t0 = performance.now(), MIN = 2300, MAX = 7000;
+    let p = 0;
+    while (p < 100 && !done) {
+      const t = performance.now() - t0;
+      const real = (loaded / imgs.length) * (fontsReady ? 100 : 92);
+      const cap = t > MAX ? 100 : Math.min(real, (t / MIN) * 100);
+      if (p < cap) p = Math.min(100, Math.floor(cap), p + 1 + Math.floor(Math.random() * 7));
+      setP(p);
+      await wait(Math.random() < 0.1 ? 240 : 60);   // the occasional hitch, like an old game
+    }
+  }
+
   async function run() {
     if (reduce) return finishIntro();
-    await wait(60);
-    body.classList.add('play');            // stars reveal
-    await wait(2900);
+    await load();
     if (done) return;
-    intro.classList.add('text-on');        // stars clear, "Hello, I am" pops up
-    await wait(900);
+    document.getElementById('ldText').textContent = 'READY!';
+    loader.classList.add('done');
+    await wait(1100);
+    loader.classList.add('out');           // loader melts away...
+    await wait(250);
+    intro.classList.remove('loading');
+    body.classList.add('play');            // ...straight into the stars reveal
+    await wait(3100);
+    if (done) return;
+    intro.classList.add('text-on');        // stars drift off while "Hello, I am" fades in
+    await wait(1500);
     for (let i = 0; i < words.length; i++) {
       await type(words[i]);
       if (done) return;
@@ -236,6 +315,7 @@ img{display:block;max-width:none;user-select:none;pointer-events:none}
 
   function finishIntro() {
     done = true;
+    loader.remove(); intro.classList.remove('loading');
     out.textContent = words[words.length - 1];
     body.classList.add('play');
     intro.classList.add('text-on', 'cta-on');
