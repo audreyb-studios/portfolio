@@ -37,3 +37,10 @@ header p{font-size:clamp(17px,1.85vw,28px);line-height:1.35;margin:0;color:var(-
 .more a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* Navbar on project pages: same colour as the page, white text */
+body > .site-nav{background:var(--bg);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+body > .site-nav.scrolled{box-shadow:0 1px 0 rgba(255,255,255,.08),0 10px 24px -12px rgba(0,0,0,.6)}
+body > .site-nav a{color:#fff}
+body > .site-nav a::after{background:#fff}
+body > .site-nav a:focus-visible{outline-color:#fff}
