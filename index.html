@@ -106,7 +106,7 @@ body:not(.play) #intro .decor{visibility:hidden}
   #intro .itext{left:24px;right:24px;top:auto;bottom:calc(50% - 10px)}
   #intro .frame{overflow:visible}
   #intro .hello{font-size:24px}
-  #intro .typed{font-size:clamp(26px,8.4vw,48px);white-space:normal;-webkit-text-stroke-width:1px}
+  #intro .typed{font-size:clamp(26px,9vw,48px);white-space:nowrap;-webkit-text-stroke-width:1px}
   #intro .cta{top:auto;bottom:calc(-1 * (50svh - 50%) + 64px)}
 }
 </style>
@@ -163,9 +163,10 @@ body:not(.play) #intro .decor{visibility:hidden}
 <style>
 #home{position:relative;min-height:calc(100svh - var(--navh));background:linear-gradient(180deg,#fff 0%,#fff 100%);display:flex;align-items:center;padding:0 calc(100*var(--u)) calc(40*var(--u));overflow:hidden}
 #home .hello{font-size:max(22px,calc(48*var(--u)))}
+#home>div{width:100%}
 #home h2{font-size:max(34px,calc(121*var(--u)));margin:calc(14*var(--u)) 0 0 calc(8*var(--u));white-space:nowrap;min-height:1.2em}
 #home h2 .caret{background:linear-gradient(#febdea,#fd7fd5)}
-@media (max-width:700px){#home{padding:0 24px 40px}#home h2{font-size:clamp(28px,8.4vw,56px);white-space:normal;min-height:2.4em}}
+@media (max-width:700px){#home{padding:0 24px 40px}#home h2{font-size:clamp(28px,9vw,56px);white-space:nowrap;min-height:1.2em}}
 </style>
 <nav class="site-nav" aria-label="Main">
   <a href="#home" aria-current="page">Home</a>
@@ -373,6 +374,26 @@ body:not(.play) #intro .decor{visibility:hidden}
   }
   new IntersectionObserver(es => { heroOn = es[0].isIntersecting; if (heroOn) cycleHero(); }, { threshold: .3 })
     .observe(document.getElementById('home'));
+
+  // keep the typed line on one row: shrink the font until the longest phrase fits
+  function fitLine(el, phrases) {
+    el.style.fontSize = '';
+    const cs = getComputedStyle(el), base = parseFloat(cs.fontSize);
+    const m = document.createElement('span');
+    m.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font-family:${cs.fontFamily};font-size:${base}px;letter-spacing:${cs.letterSpacing}`;
+    document.body.appendChild(m);
+    let widest = 0;
+    for (const t of phrases) { m.textContent = t; widest = Math.max(widest, m.getBoundingClientRect().width); }
+    m.remove();
+    const room = el.clientWidth - base * 0.15 - 4;        // leave space for the caret
+    if (widest > room) el.style.fontSize = (base * room / widest) + 'px';
+  }
+  const fitAll = () => {
+    fitLine(document.querySelector('#intro .typed') || document.createElement('i'), words);
+    fitLine(document.querySelector('#home h2'), roles);
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitAll);
+  addEventListener('resize', fitAll);
 
   // coming back from another page (index.html#home etc.): skip the intro
   if (location.hash) { intro.remove(); body.classList.remove('locked'); done = true; }
