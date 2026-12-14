@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pura · Livia Audrey</title>
+<meta name="claude:search" content="UI UX case study of Pura, a smart gardening system for first time gardeners. Aqua header with the droplet logo and a render of the planter frame with its shade cloth, the problem and how-might-we question, a labelled diagram of the automated system (motor, ESP 32, soil moisture sensor, water pump), the AI plant community app, and a photo of the live prototype at the school exhibition.">
+<link rel="preload" href="assets/fonts/nunito-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/uiux.css">
+<style>
+body{--accent:#39c3c7;--role:#39c3c7;--hmw-bg:#f0fcfe;--hmw-line:#649fa8;--btn:linear-gradient(180.6deg,#b15cee 3.7%,#741fb2 96.3%);
+  --hero-bg:linear-gradient(180deg,#b0eef7 0%,#fff 92%);--hero-top:#b0eef7;--line:#cfe5e8}
+.hero .wrap{--hero-cols:minmax(0,1fr) minmax(0,1.15fr)}
+.hero-copy{display:grid;justify-items:center;gap:10px;text-align:center}
+.hero-copy img{width:clamp(70px,7vw,92px)}
+.hero h1{margin:0;font:700 clamp(22px,2.6vw,30px)/1.1 Nunito,sans-serif;color:#649fa8}
+.hero-art img{animation:float 5s ease-in-out infinite;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}
+@keyframes float{50%{transform:translateY(-6px)}}
+.feats{--n:2;--fig-h:clamp(200px,22vw,280px)}
+.feat figure img{width:100%;height:auto;max-height:100%;object-fit:contain}
+.feat h3,.feat p{margin-left:auto;margin-right:auto;max-width:24em}
+.outcome{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.outcome .photo{max-width:480px}
+@media (max-width:720px){.outcome{grid-template-columns:minmax(0,1fr)}.hero-copy{padding-bottom:14px}}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <a href="index.html#home">Home</a>
+  <a href="index.html#about">About Me</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-copy rv">
+        <img src="assets/uiux/pura/logo.webp" width="135" height="235" alt="Pura logo: a blue and green water drop above the word pura">
+        <h1>Smart Gardening System</h1>
+      </div>
+      <div class="hero-art rv"><img src="assets/uiux/pura/hero.webp" width="915" height="640" alt="Render of the Pura planter: a wooden frame with a brown shade cloth over a white planter box, a water tank and a control box"></div>
+    </div>
+  </header>
+
+  <section class="sec" aria-labelledby="g-problem">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 class="pill" id="g-problem">Problem</h2></div>
+      <div class="problem">
+        <p class="rv">First time gardeners often struggle to keep their plants alive. They don’t know how to water and maintain them properly.</p>
+        <p class="hmw rv">How can we design a simple system that can help first time gardeners?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="g-decision">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 class="pill" id="g-decision">Decision</h2><p class="role"><b>My role:</b> App UI/UX Design, Product Research</p></div>
+      <div class="feats row">
+        <div class="feat rv">
+          <figure><img src="assets/uiux/pura/system-diagram.webp" width="930" height="380" alt="Diagram of the planter with labels for the motor, ESP 32, soil moisture sensor and water pump"></figure>
+          <h3><span>1</span>Automated System</h3>
+          <p>Designed a system that can automatically tracks the best way to take care of the plants</p>
+        </div>
+        <div class="feat rv">
+          <figure><img src="assets/uiux/pura/app.webp" width="558" height="255" alt="Pura app screen showing the Plant Community, a cacti community card and a question to the AI about tomatoes"></figure>
+          <h3><span>2</span>AI Integrated App Support</h3>
+          <p>App Features such as “Plant Doctor” which enables users to take a picture and communicate with AI about their plants’ problems</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="g-outcome">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 class="pill" id="g-outcome">Outcome</h2></div>
+      <div class="outcome row">
+        <div class="photo rv"><img src="assets/uiux/pura/exhibition.webp" width="513" height="327" alt="The Pura booth at the school exhibition with the planter prototype and a screen"></div>
+        <p class="note rv">Live Protoype and App Demo<br>on the School Ehibition</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="more rv"><a href="app-ui-ux.html">Click to check other Works</a></div>
+</main>
+<script src="assets/reveal.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

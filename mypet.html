@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyPet · Livia Audrey</title>
+<meta name="claude:search" content="UI UX case study of MyPet, a personalized pet care app for busy and first time pet owners. Peach header with the orange dog-heart logo and app screens, the problem and how-might-we question, phone mockups for daily reminders, vet suggestions and activity monitoring, and the Bubble app mockup with a QR code.">
+<link rel="preload" href="assets/fonts/nunito-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/uiux.css">
+<style>
+body{--accent:#3f3f3f;--hmw-bg:#fff1e6;--hmw-line:#f4911e;--btn:linear-gradient(180.6deg,#b15cee 3.7%,#741fb2 96.3%);
+  --hero-bg:linear-gradient(180deg,#f8e0c0 0%,#fff 100%);--hero-top:#f8e0c0}
+.hero .wrap{--hero-cols:minmax(0,4fr) minmax(0,7fr)}
+.hero-copy{display:grid;place-items:center}
+.hero-copy img{width:min(300px,80%);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.hero-copy img:hover{transform:rotate(-3deg) scale(1.04)}
+.hero-art img{display:block}
+.feats{--n:3}
+.feat figure img{height:100%}
+.outcome{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.outcome .shot{width:clamp(130px,14vw,190px);border-radius:10px;overflow:hidden;box-shadow:0 20px 40px -24px rgba(0,0,0,.45)}
+.outcome .qr{width:clamp(130px,13vw,170px)}
+@media (max-width:720px){
+  .outcome{grid-template-columns:1fr 1fr}
+  .outcome .note{grid-column:1 / -1}
+  .outcome .shot,.outcome .qr{justify-self:center}
+}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <a href="index.html#home">Home</a>
+  <a href="index.html#about">About Me</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-copy rv">
+        <h1 class="sr">MyPet: Your Personalized Pet App</h1>
+        <img src="assets/uiux/mypet/logo.webp" width="399" height="345" alt="MyPet logo: an orange dog curled into a heart with a hand, above the words MyPet. Your Personalized Pet App">
+      </div>
+      <div class="hero-art rv"><img src="assets/uiux/mypet/hero-phones.webp" width="1185" height="630" alt="Two MyPet screens: Kimmy the corgi's profile with a walking goal reached, and FindVet with PetCare AI, vet suggestions and a map"></div>
+    </div>
+  </header>
+
+  <section class="sec" aria-labelledby="p-problem">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 class="pill" id="p-problem">Problem</h2></div>
+      <div class="problem">
+        <p class="rv">Busy pet owners often needs a reminder for their pet care. First time pet owners often need guidance for proper pet care.</p>
+        <p class="hmw rv">How can we design an app that supports both busy and first time pet owners?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="p-decision">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 class="pill" id="p-decision">Decision</h2><p class="role"><b>My role:</b> App Branding and UI Design</p></div>
+      <div class="feats row">
+        <div class="feat rv">
+          <figure><img src="assets/uiux/mypet/reminders.webp" width="483" height="523" alt="Reminders screen with quick reminders for bath and lunch, a bath-time pop-up and a pet calendar"></figure>
+          <h3><span>1</span>Daily Reminders</h3>
+          <p>Bath and feeding reminders for first time pet owners. Owners can also see their progress through the calendar.</p>
+        </div>
+        <div class="feat rv">
+          <figure><img src="assets/uiux/mypet/vet.webp" width="567" height="523" alt="FindVet screen with the last vet visit, PetCare AI and rated vet suggestions on a map"></figure>
+          <h3><span>2</span>Vet Suggestions</h3>
+          <p>Our app can offer nearest vet suggestions which are suitable for each type of pet</p>
+        </div>
+        <div class="feat rv">
+          <figure><img src="assets/uiux/mypet/activity.webp" width="483" height="523" alt="MyPets screen listing three pets, with sleep and movement rings and a playtime bar graph"></figure>
+          <h3><span>3</span>Activity Monitoring</h3>
+          <p>Owners can track how active their pets are by seeing their playtime schedule</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="p-outcome">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 class="pill" id="p-outcome">Outcome</h2></div>
+      <div class="outcome row">
+        <p class="note rv">App Mockup made using<br>Bubble App Developer</p>
+        <img class="shot rv" src="assets/uiux/mypet/bubble-mockup.webp" width="225" height="474" alt="The working MyPet mockup running in a phone browser on Bubble">
+        <img class="qr rv" src="assets/uiux/mypet/qr.webp" width="264" height="261" alt="QR code to the MyPet app mockup">
+      </div>
+    </div>
+  </section>
+
+  <div class="more rv"><a href="app-ui-ux.html">Click to check other Works</a></div>
+</main>
+<script src="assets/reveal.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

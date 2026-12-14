@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Rug · Livia Audrey</title>
+<meta name="claude:search" content="Product case study of Smart Rug, a hands-free rug that lets people with Parkinson's disease control their home and exercise with footsteps. White page with a render of the colourful rug in a living room, the problem and how-might-we question, the rug control layout and an exercise game, and photos of the Makey Makey prototype.">
+<link rel="preload" href="assets/fonts/nunito-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/uiux.css">
+<style>
+body{--accent:#2ab2ff;--hmw-bg:#f4f9fd;--hmw-line:#2ab2ff;--hmw-w:600;--btn:linear-gradient(180deg,#5fb8ff 4%,#1f6fd1 96%)}
+.hero .wrap{--hero-cols:minmax(0,4fr) minmax(0,6fr)}
+.hero-copy img{width:min(360px,100%)}
+.hero-art{margin-right:-20px}
+.hero-art img{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}
+.feats{--n:2;--fig-h:clamp(200px,22vw,270px)}
+.feat figure img{width:100%;height:auto;max-height:100%;object-fit:contain;border-radius:14px}
+.outcome{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr) minmax(0,2.2fr);gap:clamp(16px,2.6vw,36px);align-items:center}
+@media (max-width:720px){.outcome{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.outcome .note{grid-column:1 / -1}.hero-art{margin:0}}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <a href="index.html#home">Home</a>
+  <a href="index.html#about">About Me</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-copy rv">
+        <h1 class="sr">Smart Rug: Comfort and Control at Your Step</h1>
+        <img src="assets/uiux/smart-rug/title.webp" width="526" height="255" alt="Smart Rug. Comfort and Control at Your Step">
+      </div>
+      <div class="hero-art rv"><img src="assets/uiux/smart-rug/hero.webp" width="1125" height="630" alt="Render of the Smart Rug in a sunny living room, with the caption: Meet Smart Rug, the hands-free way for seniors to control their home and stay active, all with a simple step"></div>
+    </div>
+  </header>
+
+  <section class="sec" aria-labelledby="r-problem">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 class="pill" id="r-problem">Problem</h2></div>
+      <div class="problem">
+        <p class="rv">People with Parkinson’s Disease often struggle to do daily tasks due to having tremors. Things such as holding a remote, opening curtains are not easy anymore.</p>
+        <p class="hmw rv">How might we design a tool that <strong>eases patients</strong> when doing <strong>daily tasks?</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="r-decision">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 class="pill" id="r-decision">Decision</h2><p class="role"><b>My role:</b> Product Prototyping</p></div>
+      <div class="feats row">
+        <div class="feat rv">
+          <figure><img src="assets/uiux/smart-rug/rug-controls.webp" width="762" height="393" alt="Rug layout with four pads for the TV, the light, the air conditioner and exercise, around home and arrow buttons"></figure>
+          <p class="cap">Designed a rug that can control daily household tasks by using footsteps</p>
+        </div>
+        <div class="feat rv">
+          <figure><img src="assets/uiux/smart-rug/exercise-game.webp" width="804" height="381" alt="Exercise game screen with a 26 second timer, a knee-lift pose and a camera view of the rug in use"></figure>
+          <p class="cap">Designed a simple exercising game which can be accessed through the rug too</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="r-outcome">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 class="pill" id="r-outcome">Outcome</h2></div>
+      <div class="outcome row">
+        <div class="photo rv"><img src="assets/uiux/smart-rug/prototype-photo.webp" width="444" height="609" alt="The felt rug prototype wired to a Makey Makey with crocodile clips and foil pads"></div>
+        <img class="rv" src="assets/uiux/smart-rug/game-and-room.webp" width="672" height="660" alt="The exercise game in Scratch above a cartoon living room controlled by the rug">
+        <p class="note rv">Simple Product Prototype using Makey Makey, Scratch, HTML and exhibited in class</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="more rv"><a href="other-projects.html">Click to check other Works</a></div>
+</main>
+<script src="assets/reveal.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>

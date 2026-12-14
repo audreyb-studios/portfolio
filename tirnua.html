@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tirnua · Livia Audrey</title>
+<meta name="claude:search" content="UI UX case study of Tirnua, an interactive smart water bottle for hydration and posture tracking, with a companion app. Light blue to peach page showing the pink and cream bottle, the problem and how-might-we question, app screens for daily tracking and an island journey, eight watercolour sea characters, a QR code to the Figma mockup and photos from the school exhibition.">
+<link rel="preload" href="assets/fonts/nunito-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/nav.css">
+<link rel="stylesheet" href="assets/uiux.css">
+<style>
+body{--page:linear-gradient(180deg,#caf1f8 0,#e3f7fb 22%,#fdfefe 46%,#fffaf6 70%,#ffeee2 100%);--accent:#649fa8;--role:#649fa8;
+  --hmw-bg:#fff1e6;--hmw-line:#df938c;--hmw-w:600;--btn:linear-gradient(180.6deg,#b15cee 3.7%,#741fb2 96.3%);--line:rgba(100,159,168,.25)}
+body{background:var(--page)}
+.hero .wrap{--hero-cols:minmax(0,5fr) minmax(0,5fr);padding-top:clamp(16px,2.4vw,36px)}
+.logo-card{display:inline-block;background:#feffff;border-radius:40px;padding:clamp(18px,2.4vw,30px) clamp(26px,3.4vw,44px);margin-bottom:clamp(14px,1.6vw,20px);
+  box-shadow:0 14px 30px -24px rgba(55,58,59,.4);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.logo-card:hover{transform:rotate(-2deg) scale(1.03)}
+.logo-card img{width:clamp(180px,22vw,260px)}
+.hero h1{margin:0 0 6px;font:700 clamp(22px,2.6vw,30px)/1.1 Nunito,sans-serif;color:var(--ink)}
+.hero-copy p{margin:0;font-size:clamp(17px,2vw,22px);line-height:1.5;color:var(--ink);max-width:36ch}
+.hero-art{overflow:hidden;margin-right:-40px}
+.hero-art img{width:118%;max-width:none;margin-left:-6%}
+.hero-art img{animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+@media (max-width:720px){.hero-copy{padding-top:12px}.hero-art{margin:12px 0 0}}
+
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cards p{margin:0;display:grid;place-items:center;min-height:clamp(110px,12vw,136px);padding:16px;border-radius:26px;background:#df938c;color:#fffcfc;
+  text-align:center;font:600 clamp(16px,1.7vw,20px)/1.5 Nunito,sans-serif;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.cards p:hover{transform:translateY(-4px) rotate(-1deg)}
+
+.feats{--n:3}
+.feat .phone img.trk{height:100%}
+.feat .phone img.isl{height:84%}
+.feat .chars img{max-width:92%;max-height:86%}
+
+.outcome{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,1fr) auto;gap:clamp(14px,2vw,28px);align-items:center}
+.qr{background:#fff;padding:8px;border-radius:6px;width:clamp(110px,10vw,140px)}
+.outcome .note{min-width:7ch}
+.outcome .photo{aspect-ratio:1}
+@media (max-width:820px){
+  .outcome{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .outcome .qr{justify-self:end}
+  .outcome .note{text-align:left}
+  .outcome .note.ex{grid-column:1 / -1;text-align:center}
+}
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <a href="index.html#home">Home</a>
+  <a href="index.html#about">About Me</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
+
+<main>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-copy rv">
+        <div class="logo-card"><img src="assets/uiux/tirnua/logo.webp" width="395" height="108" alt="Tirnua"></div>
+        <h1>Interactive Smart Bottle for Hydration and Posture Tracking</h1>
+        <p>with a character on the bottle that reacts to your habits, it smiles when you drink enough water and when you’re standing up straight.</p>
+      </div>
+      <div class="hero-art rv"><img src="assets/uiux/tirnua/bottle.webp" width="1131" height="642" alt="The Tirnua bottle: a cream body with a pink lid, a blue handle and a small screen showing a turtle"></div>
+    </div>
+  </header>
+
+  <section class="sec" aria-labelledby="t-problem">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 class="pill" id="t-problem">Problem</h2></div>
+      <div class="problem">
+        <div class="cards rv">
+          <p>Users can’t track their progress</p>
+          <p>Users can only see the same character</p>
+        </div>
+        <p class="hmw rv">How might we design an app that makes progress <strong>easy to track</strong> and <strong>motivates users</strong> to keep going?</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t-decision">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 class="pill" id="t-decision">Decision</h2><p class="role"><b>My role:</b> App UI/UX Design, Product Research</p></div>
+      <div class="feats row">
+        <div class="feat rv">
+          <figure class="phone"><img class="trk" src="assets/uiux/tirnua/screen-tracking.webp" width="342" height="603" alt="Hydration screen with a progress ring at 2.5 out of 2.2 litres and a bar chart of today's intake"></figure>
+          <h3><span>1</span>Daily tracking</h3>
+          <p>A progress ring to analyze daily progress where users can earn stars if daily goals are reached</p>
+        </div>
+        <div class="feat rv">
+          <figure class="phone"><img class="isl" src="assets/uiux/tirnua/screen-island.webp" width="246" height="510" alt="Island journey map with stepping stones leading up to Troptide Falls"></figure>
+          <h3><span>2</span>Island Journey</h3>
+          <p>Sea characters can travel across new islands to meet new ones, if enough stars are met</p>
+        </div>
+        <div class="feat rv">
+          <figure class="chars"><img src="assets/uiux/tirnua/characters.webp" width="471" height="504" alt="Eight watercolour sea characters: puffer fish, jellyfish, fish, squid, walrus, crab, starfish and turtle"></figure>
+          <h3><span>3</span>Change Characters</h3>
+          <p>Users can change the characters on their bottles to the ones they owned</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="t-outcome">
+    <div class="wrap">
+      <div class="sec-head rv"><h2 class="pill" id="t-outcome">Outcome</h2></div>
+      <div class="outcome row">
+        <img class="qr rv" src="assets/uiux/tirnua/qr.webp" width="240" height="240" alt="QR code to the Tirnua Figma app mockup">
+        <p class="note rv">Figma App<br>Mockup</p>
+        <div class="photo rv"><img src="assets/uiux/tirnua/exhibition-1.webp" width="378" height="360" alt="Tirnua booth at the school exhibition with the app on a phone stand"></div>
+        <div class="photo rv"><img src="assets/uiux/tirnua/exhibition-2.webp" width="348" height="363" alt="The booth from another angle, with the bottle game on a screen"></div>
+        <p class="note ex rv">School<br>Exhibition</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="more rv"><a href="app-ui-ux.html">Click to check other Works</a></div>
+</main>
+<script src="assets/reveal.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>
