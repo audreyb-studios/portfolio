@@ -16,3 +16,4 @@ Static site: open `index.html` in a browser, or serve the folder (e.g. GitHub Pa
   App UI UX opens the Tirnua, MyPet and Pura case studies; Other Projects opens Smart Rug.
 - **UI UX case studies**: `tirnua.html`, `mypet.html`, `pura.html`, `smart-rug.html`, coded from the A4 case-study pages in Figma
   (Problem / Decision / Outcome). Shared styles in `assets/uiux.css`, images in `assets/uiux/`, fonts Nunito, ABeeZee and Jua self-hosted.
+- **RHD UC Branding Case Study** (`rhd-case-study.html`): Problem / Decision / Outcome version of the RHD shirt project, opened from a fourth window on Logo & Branding.
