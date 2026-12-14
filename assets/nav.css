@@ -1,12 +1,17 @@
-/* Shared sticky navbar, used on every page */
+/* Shared sticky navbar, used on every page.
+   Sizing modelled on crumblcookies.com: one fixed-height bar (70px desktop / 60px mobile),
+   links vertically centred, fixed-size type, and a clear bottom edge. */
 @font-face{font-family:Michroma;src:url(fonts/michroma.woff2) format("woff2");font-display:swap}
-:root{--navh:72px}
+:root{--navh:70px}
 @media (max-width:600px){:root{--navh:60px}}
 html{scroll-padding-top:var(--navh)}
-.site-nav{position:sticky;top:0;z-index:40;height:var(--navh);display:flex;justify-content:center;align-items:center;gap:clamp(14px,4.8vw,73px);
-  padding:0 12px;background:linear-gradient(180deg,#f4e9f1 0%,#fff 100%);transition:box-shadow .3s ease}
-.site-nav.scrolled{box-shadow:0 8px 24px -14px rgba(160,60,130,.45)}
-.site-nav a{font:400 clamp(12px,1.32vw,20px)/1 Michroma,sans-serif;color:#494949;text-decoration:none;padding:12px 6px;position:relative;white-space:nowrap}
-.site-nav a::after{content:"";position:absolute;left:6px;right:6px;bottom:4px;height:2px;background:#eb82ca;transform:scaleX(0);transition:transform .25s}
+.site-nav{position:sticky;top:0;z-index:40;box-sizing:border-box;height:var(--navh);margin:0;padding:0 18px;
+  display:flex;justify-content:center;align-items:center;gap:56px;
+  background:linear-gradient(180deg,#f4e9f1 0%,#fff 100%);
+  box-shadow:0 1px 0 rgba(235,130,202,.22);transition:box-shadow .3s ease}
+.site-nav.scrolled{box-shadow:0 1px 0 rgba(235,130,202,.22),0 8px 24px -14px rgba(160,60,130,.45)}
+.site-nav a{font:400 17px/1 Michroma,sans-serif;color:#494949;text-decoration:none;padding:10px 4px;position:relative;white-space:nowrap}
+.site-nav a::after{content:"";position:absolute;left:4px;right:4px;bottom:2px;height:2px;border-radius:1px;background:#eb82ca;transform:scaleX(0);transition:transform .25s}
 .site-nav a:hover::after,.site-nav a:focus-visible::after,.site-nav a[aria-current]::after{transform:scaleX(1)}
 .site-nav a:focus-visible{outline:2px solid #eb82ca;outline-offset:2px;border-radius:4px}
+@media (max-width:600px){.site-nav{gap:22px;padding:0 12px}.site-nav a{font-size:13px}}
