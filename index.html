@@ -250,13 +250,13 @@ body:not(.play) #intro .decor{visibility:hidden}
     for (let i = 1; i <= word.length; i++) {
       if (done) return;
       out.textContent = word.slice(0, i);
-      await wait(word[i - 1] === ' ' ? 60 : 85 + Math.random() * 50);
+      await wait(word[i - 1] === ' ' ? 30 : 42 + Math.random() * 24);
     }
   }
   async function erase() {
     while (out.textContent.length && !done) {
       out.textContent = out.textContent.slice(0, -1);
-      await wait(35);
+      await wait(18);
     }
   }
 
@@ -308,7 +308,7 @@ body:not(.play) #intro .decor{visibility:hidden}
     for (let i = 0; i < words.length; i++) {
       await type(words[i]);
       if (done) return;
-      if (i < words.length - 1) { await wait(1100); await erase(); await wait(250); }
+      if (i < words.length - 1) { await wait(900); await erase(); await wait(160); }
     }
     intro.classList.add('cta-on');         // see my projects
   }
@@ -348,13 +348,13 @@ body:not(.play) #intro .decor{visibility:hidden}
     heroLoop = true;
     let i = 0;
     while (true) {
-      await wait(2200);                                     // hold the full word
+      await wait(1800);                                     // hold the full word
       while (!heroOn) await wait(300);                      // pause while scrolled away
-      while (hero.textContent.length) { hero.textContent = hero.textContent.slice(0, -1); await wait(38); }
-      await wait(280);
+      while (hero.textContent.length) { hero.textContent = hero.textContent.slice(0, -1); await wait(18); }
+      await wait(160);
       i = (i + 1) % roles.length;
       const w = roles[i];
-      for (let k = 1; k <= w.length; k++) { hero.textContent = w.slice(0, k); await wait(w[k - 1] === ' ' ? 60 : 80 + Math.random() * 50); }
+      for (let k = 1; k <= w.length; k++) { hero.textContent = w.slice(0, k); await wait(w[k - 1] === ' ' ? 30 : 42 + Math.random() * 24); }
     }
   }
   new IntersectionObserver(es => { heroOn = es[0].isIntersecting; if (heroOn) cycleHero(); }, { threshold: .3 })
