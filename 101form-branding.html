@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>101Form Branding · Livia Audrey</title>
+<meta name="claude:search" content="Portfolio case study of the 101Form Green Business Suite rebrand for Hundred Plus. Deep green page showing the soft green cloud logo, a leafy green colour palette, the Montserrat typeface, two brochure mockups and photos of the expo booth backdrops. Each frame fades in as you scroll.">
+<link rel="stylesheet" href="assets/case.css">
+<link rel="stylesheet" href="assets/nav.css">
+<style>
+:root{--bg:#212c24;--title:#d8d8d8;--text:#eedede}
+.logo{background:#fffdf6}
+
+/* palette: swatches widen on hover */
+.palette{display:flex;background:#fffdf6;min-height:clamp(220px,25.8vw,390px)}
+.palette div{flex:1;display:flex;align-items:flex-end;justify-content:center;padding-bottom:18px;font:400 14px Montserrat,sans-serif;color:#fff;transition:flex-grow .4s cubic-bezier(.2,.7,.2,1)}
+.palette div:hover{flex-grow:1.8}
+@media (max-width:480px){.palette div{font-size:12px}}
+
+/* typeface card */
+.type{background:#89a178;color:#fffdf6;font-family:Montserrat,sans-serif;font-weight:600;padding:clamp(24px,2.5vw,38px) clamp(24px,3vw,45px);display:flex;flex-direction:column}
+.type h3{display:flex;align-items:center;gap:20px;margin:0;font-size:clamp(22px,1.85vw,28px);font-weight:600;color:#fff}
+.type h3::after{content:"";flex:1;max-width:254px;height:2px;background:#fff;margin-left:auto}
+.type p{margin:auto 0;padding-top:18px;text-align:center;font-size:clamp(20px,2.25vw,34px);line-height:1.22;word-spacing:.35em}
+
+</style>
+</head>
+<body>
+<nav class="site-nav" aria-label="Main">
+  <a href="index.html#home">Home</a>
+  <a href="index.html#about">About Me</a>
+  <a href="index.html#contact">Contact</a>
+</nav>
+<main class="page">
+  <header class="rv">
+    <h1>101Form Branding</h1>
+    <p>101Form Green Business Suite is an e-form platform by Hundred Plus Co., Ltd. that helps companies go paperless. To support the company's ESG and SDG efforts, I rebranded it with a fresh green identity: a soft cloud mark and a palette of leafy greens that feel calm, modern and eco-friendly. I then extended the brand across brochures and expo booth backdrops.</p>
+  </header>
+
+  <div class="stack">
+    <div class="card rv logo"><img src="assets/101form/logo.png" width="1052" height="584" alt="101Form logo: overlapping green clouds with 101, beside the word Form"></div>
+
+    <div class="row wrap" style="--cols:472fr 557fr">
+      <div class="card rv palette" aria-label="Colour palette">
+        <div style="background:#9acc6d">#9ACC6D</div>
+        <div style="background:#bace94">#BACE94</div>
+        <div style="background:#9ab08a">#9AB08A</div>
+        <div style="background:#515252">#515252</div>
+      </div>
+      <div class="card rv type">
+        <h3>Montserrat</h3>
+        <p>Aa Bb Cc Dd Ee Ff<br>Gg Hh Ii Jj Kk Ll<br>Mm Nn Oo Pp Qq Rr<br>Ss Tt Uu Vv Ww Xx<br>Yy Zz</p>
+      </div>
+    </div>
+
+    <div class="row wrap" style="--cols:497fr 525fr">
+      <div class="card rv"><img src="assets/101form/brochure-1.png" width="497" height="332" alt="101Form Green Business Suite brochure, outside spread, with the ESG panel"></div>
+      <div class="card rv"><img src="assets/101form/brochure-2.png" width="525" height="332" alt="101Form brochure, inside spread with features and pricing"></div>
+    </div>
+
+    <div class="row wrap" style="--cols:497fr 535fr">
+      <div class="card rv"><img src="assets/101form/booth-1.png" width="497" height="639" alt="Expo booth backdrop for 101Form with the xNinja mascot and a QR code"></div>
+      <div class="card rv"><img src="assets/101form/booth-2.png" width="535" height="639" alt="101Form Green Business Suite booth with green banner and counter"></div>
+    </div>
+  </div>
+
+  <div class="more rv"><a href="logo-branding.html">Click to check other Works</a></div>
+</main>
+<script src="assets/reveal.js"></script>
+<script src="assets/nav.js"></script>
+</body>
+</html>
