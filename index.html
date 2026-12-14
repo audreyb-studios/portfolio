@@ -232,6 +232,10 @@ body:not(.play) #intro .decor{visibility:hidden}
 #more{position:relative;height:calc(max(60svh,calc(979*var(--u))) + var(--foot-h) - calc(60*var(--u)));background:linear-gradient(180deg,#fff6fe 0%,#fff 37%);overflow:hidden}
 #more img{left:0;top:calc(548*var(--u));width:calc(1271*var(--u));clip-path:inset(0 100% 0 0);transition:clip-path 1.8s cubic-bezier(.65,0,.35,1)}
 #more.in img{clip-path:inset(0 0 0 0)}
+@media (max-width:820px){
+  #more{height:calc(var(--foot-h) + clamp(240px,58vw,400px))}
+  #more img{top:auto;bottom:calc(var(--foot-h) + 28px);left:-8%;width:118%}
+}
 </style>
 <section id="more">
   <img class="d" src="assets/wave-halftone.png" alt="" aria-hidden="true">
